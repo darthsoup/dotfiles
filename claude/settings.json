@@ -1,69 +1,82 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "attribution" : {
-    "commit" : "",
-    "pr" : ""
+  "attribution": {
+    "commit": "",
+    "pr": ""
   },
-  "effortLevel" : "high",
-  "enabledPlugins" : {
-    "claude-code-setup@claude-plugins-official" : true,
-    "context7@claude-plugins-official" : true,
-    "stitch-build@google-labs-code-stitch-skills" : true,
-    "stitch-design@google-labs-code-stitch-skills" : true,
-    "stitch-utilities@google-labs-code-stitch-skills" : true
-  },
-  "includeGitInstructions" : false,
-  "outputStyle" : "Concise",
-  "permissions" : {
-    "allow" : [
-      "Read(*)",
-      "Write(*)",
-      "Edit(*)",
-      "Glob(*)",
-      "Grep(*)",
+  "includeGitInstructions": false,
+  "permissions": {
+    "allow": [
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
       "WebSearch",
-      "WebSearch(*)",
-      "Skill(context7-auto-research:*)",
-      "mcp__chrome-devtools__*",
-      "mcp__context7__*",
-      "Bash(npm test:*)",
+      "mcp__context7",
+      "mcp__chrome-devtools",
+      "mcp__plugin_chrome-devtools-mcp_chrome-devtools",
+      "Bash(npm test *)",
       "Bash(git status)",
-      "Bash(git diff:*)",
-      "Bash(vendor/bin/phpunit:*)",
-      "Bash(vendor/bin/pest:*)",
-      "Bash(composer:*)",
-      "Bash(php artisan:*)",
-      "Bash(make:*)",
-      "Bash(just:*)",
-      "Bash(pnpm:*)",
-      "Bash(touch:*)",
-      "Bash(cat:*)",
-      "Bash(pwd:*)",
-      "Bash(ls:*)",
-      "Bash(tail:*)",
-      "Bash(diff:*)"
+      "Bash(git diff *)",
+      "Bash(vendor/bin/phpunit *)",
+      "Bash(vendor/bin/pest *)",
+      "Bash(composer *)",
+      "Bash(php artisan *)",
+      "Bash(make *)",
+      "Bash(just *)",
+      "Bash(pnpm *)",
+      "Bash(touch *)",
+      "Bash(cat *)",
+      "Bash(pwd)",
+      "Bash(ls *)",
+      "Bash(tail *)",
+      "Bash(diff *)"
     ],
-    "deny" : [
-      "Bash(rm -rf:*)",
-      "Bash(git reset --hard origin/*)*",
-      "Bash(git clean -f*)*",
-      "Bash(npm publish)*",
-      "Bash(pnpm publish)*",
-      "Bash(yarn publish)*",
-      "Bash(docker system prune)*",
-      "Read(.\/.env)",
-      "Read(.\/.env.*)",
-      "Read(!.env.example)",
-      "Read(.\/secrets\/**)"
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git reset --hard origin/*)",
+      "Bash(git clean -f *)",
+      "Bash(npm publish *)",
+      "Bash(pnpm publish *)",
+      "Bash(yarn publish *)",
+      "Bash(docker system prune *)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)"
     ],
-
-    "defaultMode" : "plan"
+    "defaultMode": "plan"
   },
-  "sandbox" : {
-    "filesystem" : {}
+  "model": "sonnet",
+  "enabledPlugins": {
+    "claude-code-setup@claude-plugins-official": true,
+    "stitch-build@google-labs-code-stitch-skills": true,
+    "stitch-design@google-labs-code-stitch-skills": true,
+    "stitch-utilities@google-labs-code-stitch-skills": true,
+    "claude-md-management@anthropic-plugin-directory": true,
+    "mattpocock-skills@claude-plugins-official": true,
+    "chrome-devtools-mcp@chrome-devtools-plugins": true
   },
-  "statusLine" : {
-    "type" : "command",
-    "command" : "~/.claude/statusline.sh"
-  }
+  "extraKnownMarketplaces": {
+    "chrome-devtools-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "ChromeDevTools/chrome-devtools-mcp"
+      }
+    }
+  },
+  "outputStyle": "Concise",
+  "effortLevel": "xhigh",
+  "modelSettings": {
+    "claude-opus-5": {
+      "effortLevel": "medium"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "skipWorkflowUsageWarning": true
 }

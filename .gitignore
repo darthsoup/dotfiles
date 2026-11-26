@@ -27,3 +27,10 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+
+**/.claude/settings.local.json
+
+# claude - per-machine overrides and runtime data (skills/ is symlinked into ~/.claude)
+claude/settings.local.json
+claude/skills/synced/
+claude/*.backup
