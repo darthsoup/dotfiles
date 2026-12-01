@@ -49,12 +49,10 @@
   },
   "model": "sonnet",
   "enabledPlugins": {
-    "claude-code-setup@claude-plugins-official": true,
-    "stitch-build@google-labs-code-stitch-skills": true,
-    "stitch-design@google-labs-code-stitch-skills": true,
-    "stitch-utilities@google-labs-code-stitch-skills": true,
     "claude-md-management@anthropic-plugin-directory": true,
     "mattpocock-skills@claude-plugins-official": true,
+    "context7@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": true,
     "chrome-devtools-mcp@chrome-devtools-plugins": true
   },
   "extraKnownMarketplaces": {

@@ -53,6 +53,7 @@ brew "xdebug@8.5"
 # ─── Apps ─────────────────────────────────────────────────────────────────────
 
 ## Productivity
+cask "airstats"                # Mac resource overview
 cask "alfred"                  # Spotlight replacement & automation
 cask "bitwarden"               # Password manager
 cask "coconutbattery"          # Battery health monitor
@@ -71,7 +72,7 @@ cask "teamspeak-client"        # Voice communication client
 ## Media
 cask "audacity"                # Audio editor
 cask "spotify"                 # Music streaming
-cask "vlc"                     # Media player
+cask "iina"                    # Media player
 
 ## Browsers
 cask "brave-browser"
