@@ -4,56 +4,68 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal dotfiles for macOS (also supports Linux/WSL2). All dotfiles are **symlinked** into `$HOME` — edits in the repo take effect immediately without re-running the installer.
+Personal dotfiles for macOS (also supports Linux/WSL2), managed with **chezmoi**. The source lives in `home/` (`.chezmoiroot`). Files are **copied** (not symlinked) into `$HOME`, so edits in the repo only take effect after `chezmoi apply`.
 
 ## Commands
 
 ```bash
-bash install                  # symlink dotfiles + set up shell/editor tooling (idempotent)
-bash install --brew           # also install all packages from Brewfile
-brew bundle --file=Brewfile   # apply Brewfile changes
+chezmoi diff                  # preview changes to $HOME
+chezmoi apply                 # apply the repo to $HOME (idempotent)
+chezmoi re-add                # pull live edits in $HOME back into the repo
+chezmoi apply --dry-run -v    # show what would happen without writing
 znap pull                     # update Znap and all zsh plugins
 :Lazy update                  # update Neovim plugins (inside Neovim)
 ```
 
-The install script backs up any existing non-symlink file/directory to `<name>.backup` before linking.
+New machine: `sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply darthsoup`.
 
 ## Repository Structure
 
-| Path | Symlinked to | Purpose |
-|------|-------------|---------|
-| `.zshrc`, `.zprofile`, `zsh/` | `~/` | Zsh config and plugins |
-| `.gitconfig`, `.gitignore`, `.gitattributes` | `~/` | Git config |
-| `.tmux.conf`, `.curlrc`, `.wgetrc` | `~/` | Tool configs |
-| `nvim/` | `~/.config/nvim` | Neovim config |
-| `vscode/settings.json`, `vscode/extensions.json`, `vscode/snippets/` | `~/.vscode/` | VS Code config |
-| `claude/settings.json`, `claude/commands/`, `claude/skills/`, `claude/CLAUDE.md` | `~/.claude/` | Claude Code global settings, custom slash commands, skills, and global instructions |
-| `starship/starship.toml` | manual | Starship prompt |
+Paths below are relative to `home/`. Chezmoi naming: `dot_` becomes `.`, `.tmpl` is rendered as a template, `empty_` keeps an empty file.
+
+| Source | Target | Purpose |
+|--------|--------|---------|
+| `dot_zshrc`, `dot_zprofile.tmpl`, `zsh/` | `~/` | Zsh config and plugins |
+| `dot_gitconfig.tmpl`, `dot_gitignore`, `empty_dot_gitattributes` | `~/` | Git config |
+| `dot_curlrc`, `dot_wgetrc` | `~/` | Tool configs |
+| `dot_config/nvim/` | `~/.config/nvim` | Neovim config |
+| `dot_config/starship.toml` | `~/.config/starship.toml` | Starship prompt |
+| `dot_vscode/` | `~/.vscode/` | VS Code config |
+| `dot_claude/` | `~/.claude/` | Claude Code global settings, commands, skills, global instructions |
+| `.chezmoitemplates/Brewfile` | not deployed | Homebrew packages, used by the brew bundle script |
+| `.chezmoiscripts/` | not deployed | Homebrew install, brew bundle, znap pull |
+| `.chezmoiexternal.toml` | `~/.local/share/zsh/znap` | Znap, cloned as a git external |
 
 ## Key Conventions
 
-### Adding a dotfile to the installer
-- Simple top-level files: add the filename to the `dotfiles` array in `link_dotfiles()` inside `install`.
-- Configs that land in non-`$HOME` paths (like Neovim's `~/.config/nvim`): add a dedicated `link_*` function following the same guard pattern (`[[ -L "$dst" && "$(readlink "$dst")" == "$src" ]]`) and call it from `main()`.
+### Adding a dotfile
+- Add it under `home/` with chezmoi naming, or run `chezmoi add ~/.file`.
+- Use a `.tmpl` suffix only when the file needs OS or profile branching. Files containing literal `{{` must not be templates.
+- Empty files need the `empty_` prefix, otherwise chezmoi skips them.
+
+### Per machine differences
+- Template data: `.chezmoi.os`, `.chezmoi.arch`, `.profile` (`personal` or `work`), `.name`, `.email`, `.installPackages`. They come from `home/.chezmoi.toml.tmpl` prompts and live in `~/.config/chezmoi/chezmoi.toml`.
+- OS specific files are excluded in `home/.chezmoiignore`. Apps that may be missing (`claude`, `code`) are ignored via `lookPath` there.
 
 ### Zsh
-- Plugins are managed by **Znap** (installed to `~/.local/share/zsh/znap`), declared in `zsh/plugins.zsh`.
-- `.zshrc` sources `zsh/plugins.zsh` first, then `zsh/{config,bindings,aliases}.zsh`.
-- Aliases are split by platform: `zsh/aliases.zsh` (shared), `zsh/aliases_osx.zsh`, `zsh/aliases_linux.zsh`.
+- Plugins are managed by **Znap** (cloned by `.chezmoiexternal.toml`), declared in `zsh/plugins.zsh.tmpl`.
+- `.zshrc` sources `~/zsh/plugins.zsh` first, then `~/zsh/{config,bindings,aliases}.zsh`.
+- `zsh/aliases.zsh.tmpl` sources `aliases_osx.zsh` or `aliases_linux.zsh` depending on the OS.
 
 ### Neovim
-- Plugin manager: **lazy.nvim** (auto-installed by the install script; plugins install on first launch).
-- Entry point: `nvim/init.lua` → loads `lua/config/{options,keymaps,lazy}.lua`.
-- Each plugin has its own file under `nvim/lua/plugins/`.
+- Plugin manager: **lazy.nvim** (bootstraps itself on first launch).
+- Entry point: `dot_config/nvim/init.lua` loads `lua/config/{options,keymaps,lazy}.lua`.
+- Each plugin has its own file under `dot_config/nvim/lua/plugins/`.
+- `lazy-lock.json` is rewritten by lazy.nvim, so use `chezmoi re-add` after updating plugins.
 
 ### Git
-- User identity (`name`/`email`) is **not** stored in the repo — it lives in `~/.gitconfig.local` (created interactively by the installer).
-- `.gitconfig` includes `.gitconfig.local` at the end so local settings override repo defaults.
+- User identity comes from chezmoi data and is rendered into `~/.gitconfig`.
+- `~/.gitconfig.local` is still included last for untracked local overrides.
 
 ### Brewfile
 - Add new CLI tools under the `# CLI` or `# Development` sections with an inline comment explaining the tool.
+- Work only or personal only entries go inside `{{ if eq .profile "work" }} ... {{ end }}`.
 
 ## Documentation
 
 - Update README.md when adding new features or commands.
-- Keep `.github/copilot-instructions.md` in sync with this file — both describe the same conventions.

@@ -4,6 +4,7 @@
 
 export DOTFILES="$HOME/.dotfiles"
 export EDITOR="nvim"
+export VISUAL="nvim"
 export VEDITOR="code"
 export BROWSER="chrome"
 
@@ -34,12 +35,12 @@ export CLICOLOR=1
 
 # Init completion and autotab
 
-zstyle ':completion:*' menu select
+# fzf-tab renders the menu, so zsh's own menu must be off
+zstyle ':completion:*' menu no
 zmodload zsh/complist
 _comp_options+=(globdots)
 
-autoload -Uz compinit
-compinit -C
+# compinit runs earlier in plugins.zsh
 
 # history
 

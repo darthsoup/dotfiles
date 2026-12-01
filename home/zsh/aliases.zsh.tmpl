@@ -34,8 +34,10 @@ sshpublickey() {
 	fi
 	return 0
 }
-alias sshconf="vim ~/.ssh/config"
-alias vimrc="vim ~/.vimrc"
+alias vim="nvim"
+alias vi="nvim"
+alias sshconf="nvim ~/.ssh/config"
+alias vimrc="nvim ~/.config/nvim/init.lua"
 alias hosts="sudo $EDITOR /etc/hosts"
 
 # network
@@ -85,9 +87,8 @@ alias dck='docker compose kill'
 
 ## Load custom system specific aliases
 
-if [[ $(uname) == "Linux" ]]; then
-    source ~/zsh/aliases_linux.zsh
-
-elif [[ $(uname) == "Darwin" ]]; then
-    source ~/zsh/aliases_osx.zsh
-fi
+{{ if eq .chezmoi.os "linux" -}}
+source ~/zsh/aliases_linux.zsh
+{{- else if eq .chezmoi.os "darwin" -}}
+source ~/zsh/aliases_osx.zsh
+{{- end }}

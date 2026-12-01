@@ -1,0 +1,36 @@
+# vim
+.vim/pack/
+
+# zsh - safety net in case anything ends up in the zsh dir (plugins live in ~/.local/share/zsh/)
+zsh/*/
+*.zwc
+
+# vscode - runtime data written by VS Code (not in repo; config lives in vscode/)
+.vscode/
+
+# local overwrites
+.gitconfig.local
+
+.DS_Store
+Desktop.ini
+._*
+Thumbs.db
+.Spotlight-V100
+.Trashes
+
+# code
+.phpunit.result.cache
+.idea
+
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+
+**/.claude/settings.local.json
+
+# claude - per-machine overrides and runtime data (skills/ is symlinked into ~/.claude)
+claude/settings.local.json
+claude/skills/synced/
+claude/*.backup

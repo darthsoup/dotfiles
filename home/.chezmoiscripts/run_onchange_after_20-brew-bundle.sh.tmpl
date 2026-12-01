@@ -1,0 +1,13 @@
+{{ if .installPackages -}}
+#!/bin/bash
+# Brewfile hash: {{ includeTemplate "Brewfile" . | sha256sum }}
+set -euo pipefail
+
+for prefix in /opt/homebrew /usr/local /home/linuxbrew/.linuxbrew; do
+	[[ -x "$prefix/bin/brew" ]] && eval "$("$prefix/bin/brew" shellenv)" && break
+done
+
+brew bundle --file=- <<'BREWFILE'
+{{ includeTemplate "Brewfile" . }}
+BREWFILE
+{{ end -}}

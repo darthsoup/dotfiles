@@ -1,0 +1,26 @@
+# Store plugins outside the dotfiles repo
+zstyle ':znap:' repos-dir ~/.local/share/zsh/plugins
+
+source ~/.local/share/zsh/znap/znap.zsh  # Start Znap
+
+# Order matters: completions must be on fpath before compinit, fzf-tab needs compinit
+# and must load before autosuggestions and syntax highlighting wrap the widgets.
+znap source zsh-users/zsh-completions
+
+autoload -Uz compinit
+compinit -C
+
+# fzf first, so fzf-tab takes over the Tab binding afterwards
+(( $+commands[fzf] )) && source <(fzf --zsh)
+
+znap source Aloxaf/fzf-tab
+znap source zsh-users/zsh-autosuggestions
+znap source zdharma-continuum/fast-syntax-highlighting
+
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
+
+{{ if eq .chezmoi.os "darwin" -}}
+znap eval iterm2 'curl -fsSL https://iterm2.com/shell_integration/zsh'
+{{ end }}
+
+eval "$(fnm env --use-on-cd --shell zsh)"

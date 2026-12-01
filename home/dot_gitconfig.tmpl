@@ -73,6 +73,7 @@
     remote = cyan
 
 [core]
+    editor = nvim
     autocrlf = input
     excludesfile = ~/.gitignore
     attributesfile = ~/.gitattributes
@@ -104,7 +105,8 @@
     insteadOf = "github:"
 
 [user]
-    useConfigOnly = true
+    name = {{ .name | quote }}
+    email = {{ .email | quote }}
 
 [include]
 

@@ -1,0 +1,12 @@
+{{ if ne .chezmoi.os "darwin" }}
+zsh/aliases_osx.zsh
+{{ end }}
+{{ if ne .chezmoi.os "linux" }}
+zsh/aliases_linux.zsh
+{{ end }}
+{{ if not (lookPath "claude") }}
+.claude
+{{ end }}
+{{ if not (lookPath "code") }}
+.vscode
+{{ end }}

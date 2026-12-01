@@ -1,0 +1,5 @@
+#!/bin/bash
+# plugins.zsh hash: {{ include "zsh/plugins.zsh.tmpl" | sha256sum }}
+set -euo pipefail
+
+zsh -c "source $HOME/.local/share/zsh/znap/znap.zsh && znap pull"
